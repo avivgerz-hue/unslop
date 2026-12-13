@@ -167,6 +167,7 @@ describe("universal coding-agent integration", () => {
         expect(content).toContain(required);
       }
     }
-    expect(readme).toContain("## Supported Coding Agents (Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)");
+    expect(readme).toContain("## Supported Coding Agents (Grok Build, Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)");
+    expect(readme).toMatch(/^\| \[\*\*Grok Build\*\*\]\(#grok-build\) \|[^\n]*\n\| \*\*Claude Code\*\* \|/m);
   });
 });

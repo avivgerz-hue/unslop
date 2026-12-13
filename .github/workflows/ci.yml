@@ -85,10 +85,20 @@ jobs:
             echo 'available=false' >> "$GITHUB_OUTPUT"
             echo '::notice::unslop-mcp@2.1.2 is unavailable; live npm verification was skipped.'
           fi
-      - name: Verify published package matches this release candidate
+      # Rebuild the immutable npm source, not a later development snapshot.
+      - name: Check out the source of unslop-mcp@2.1.2
         if: steps.npm-release.outputs.available == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ca9a3969233e83f768d2d0975fcd805099b7c6cb
+          path: release-source
+          persist-credentials: false
+      - name: Verify published package matches the release source
+        if: steps.npm-release.outputs.available == 'true'
+        working-directory: release-source
         shell: bash
         run: |
+          test "$(git rev-parse HEAD)" = "$(npm view unslop-mcp@2.1.2 gitHead)"
           npm ci
           npm run build
           mkdir -p "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/published" "$RUNNER_TEMP/packages"
@@ -97,7 +107,8 @@ jobs:
           rm "$RUNNER_TEMP/packages/unslop-mcp-2.1.2.tgz"
           npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/packages" --silent unslop-mcp@2.1.2
           tar -xzf "$RUNNER_TEMP/packages/unslop-mcp-2.1.2.tgz" -C "$RUNNER_TEMP/published"
-          diff -qr "$RUNNER_TEMP/candidate/package" "$RUNNER_TEMP/published/package"
+          # npm releases built on Windows can carry CRLF text files.
+          diff -r --strip-trailing-cr "$RUNNER_TEMP/candidate/package" "$RUNNER_TEMP/published/package"
       - name: Verify the published CLI, footer and JSON output
         if: steps.npm-release.outputs.available == 'true'
         shell: bash

@@ -18,7 +18,7 @@ npx -y unslop-mcp@latest init
 
 `unslop` is a zero-runtime-dependency **UI/UX Design Engineering CLI, native MCP Server, and AI Agent Skill**. It audits 72 rules across seven design craft pillars, installs ten studio-grade archetypes, extracts Design DNA, exports four token formats, and turns every finding into an exact, prioritized transformation blueprint for JSX/TSX, HTML, Vue, Svelte, CSS, and Tailwind codebases.
 
-**[Grok Build](#grok-build)** · Audit a page’s design with a manually installed terminal skill.
+**[Grok Build](#grok-build)** · Audit a page’s design in the terminal or Agents Window.
 
 Works natively with **Claude Code, OpenCode, OpenAI Codex, Cursor, Windsurf, GitHub Copilot, Cline/Roo Code, Zed**, and universal Agent Skills.
 
@@ -42,7 +42,7 @@ npx -y github:avivgerz-hue/unslop#main init --preset linear-precision
 
 | Agent | Setup and files |
 | --- | --- |
-| [**Grok Build**](#grok-build) | Manual terminal setup outside `init` • `.grok/skills/unslop/SKILL.md` |
+| [**Grok Build**](#grok-build) | `node scripts/install-grok.mjs` • terminal path `.grok/skills/unslop/SKILL.md` |
 | **Claude Code** | `.mcp.json`, `CLAUDE.md`, `.claude/skills/unslop/SKILL.md`, `.claude-plugin/plugin.json` |
 | **OpenCode** | `opencode.json` with `mcp.unslop-mcp`, plus `AGENTS.md` |
 | **OpenAI Codex CLI / Universal Agents** | `AGENTS.md` and `.agents/skills/unslop/SKILL.md` |
@@ -60,15 +60,25 @@ The result is not a generic prompt. It is a versioned token contract, a **Design
 
 ### Grok Build
 
-Create `.grok/skills/unslop/` in your project and copy this repository’s [`SKILL.md`](SKILL.md) into it. This adds instructions only. CLI and MCP setup are separate. Review the files before replacing an existing copy.
+From a checkout of [this repository](https://github.com/avivgerz-hue/unslop), run the installer with Node.js 20+ and the path to your existing app. Choose the surface you use.
 
-Start a fresh [Grok Build terminal session](https://docs.grok.com/build/features/skills-plugins-marketplaces) at the project root. Look for `/unslop` in the command list and try this request.
+```sh
+# Terminal UI
+node scripts/install-grok.mjs "/path/to/app"
+
+# Agents Window
+node scripts/install-grok.mjs --window "/path/to/app"
+```
+
+The [Terminal UI](https://docs.grok.com/build/features/skills-plugins-marketplaces) reads `.grok/skills/unslop/`. The [Agents Window](https://docs.grok.com/build/agents-window/skills) reads `.agents/skills/unslop/`, a path shared with other agents. The installer copies the canonical [`SKILL.md`](SKILL.md). It does not register MCP servers or install CLI dependencies.
+
+Add `--check` to either command to verify an installation without writing files. A matching copy is safe to reinstall. If the contents differ, review the existing directory before moving it aside. Open a new session in the app root and look for `/unslop` in the slash menu. Try this request.
 
 ```text
 /unslop Review the settings page for contrast and spacing issues. Rank the top three fixes before editing.
 ```
 
-The project copy was checked against the source. Loading and execution in Grok Build remain unverified.
+Run `node --test scripts/test-grok.mjs` to check both installation paths and conflict handling offline. Live Grok Build activation and execution remain unverified.
 
 ## v2 at a glance
 

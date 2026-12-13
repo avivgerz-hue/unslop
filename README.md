@@ -32,7 +32,7 @@ npx -y unslop-mcp audit .
 npx -y unslop-mcp refactor-plan . --report UNSLOP-REPORT.md
 ```
 
-## Coding agent setup
+## Supported Coding Agents (Grok Build, Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)
 
 For agents configured by `init`, install the latest integrations directly from GitHub in any project (the published npm version may lag behind main):
 
